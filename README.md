@@ -5,7 +5,7 @@ A web app where you can chat with an AI agent to transform a design layout JSON 
 ## What it does
 
 - Displays a design layout (Instagram Post 1080×1080) as a wireframe preview
-- Lets you chat with Claude to transform the layout via natural language
+- Lets you chat with an AI agent to transform the layout via natural language
 - Updates the layout JSON and preview live after each instruction
 - Supports follow-up instructions using conversation context
 
@@ -25,7 +25,7 @@ A web app where you can chat with an AI agent to transform a design layout JSON 
 ## Prerequisites
 
 - Node.js v18 or newer
-- An Anthropic API key — [get one here](https://console.anthropic.com/)
+- A free Gemini API key — [get one here](https://aistudio.google.com/app/apikey)
 
 ---
 
@@ -46,10 +46,10 @@ npm install
 cp .env.example .env
 ```
 
-Edit `server/.env` and add your API key:
+Edit `server/.env` and add your Gemini API key:
 
 ```
-ANTHROPIC_API_KEY=sk-ant-...
+GEMINI_API_KEY=your_gemini_api_key_here
 PORT=3001
 ```
 
@@ -87,21 +87,21 @@ layout-agent/
 ├── client/                      # React + Vite frontend
 │   └── src/
 │       ├── components/
-│       │   ├── ChatWindow.jsx   # Scrollable messages
-│       │   ├── ChatInput.jsx    # Input + quick prompts
+│       │   ├── ChatWindow.jsx        # Scrollable messages
+│       │   ├── ChatInput.jsx         # Input + quick prompts
 │       │   ├── MessageBubble.jsx
 │       │   ├── WireframePreview.jsx  # Live layout preview
-│       │   └── JsonViewer.jsx   # Syntax-highlighted JSON
+│       │   └── JsonViewer.jsx        # Syntax-highlighted JSON
 │       ├── hooks/
-│       │   └── useLayoutAgent.js    # All chat + state logic
+│       │   └── useLayoutAgent.js     # All chat + state logic
 │       ├── data/
-│       │   └── initialLayout.json   # The design JSON
+│       │   └── initialLayout.json    # The design JSON
 │       └── utils/api.js
 │
-└── server/                      # Express + Anthropic backend
+└── server/                      # Express + Gemini backend
     ├── routes/chat.js           # POST /api/chat
     ├── services/
-    │   ├── llmService.js        # Claude API wrapper
+    │   ├── llmService.js        # Gemini API wrapper
     │   └── layoutTransforms.js  # resizeArtboard, moveNode, etc.
     └── prompts/systemPrompt.js  # The agent's system prompt
 ```
@@ -113,5 +113,10 @@ layout-agent/
 | Frontend | React 18 + Vite |
 | Styling | Tailwind CSS |
 | Backend | Node.js + Express |
-| LLM | Claude claude-sonnet-4-20250514 (Anthropic) |
+| LLM | Gemini 2.0 Flash (Google AI) — free |
 | State | React useState + custom hook |
+
+## Notes
+
+- The Gemini free tier has a rate limit of ~15 requests/minute. If you hit a quota error, wait 30 seconds and try again.
+- Never commit your `.env` file — it is already excluded via `.gitignore`.
